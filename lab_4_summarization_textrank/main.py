@@ -408,16 +408,10 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     if not sequence or not other_sequence:
         return 0.0
 
-    set_a = set(sequence)
-    set_b = set(other_sequence)
-    union = set_a | set_b
-    if not union:
-        return 0.0
+    similar_elements = set(sequence) & set(other_sequence)
+    unique_elements = set(sequence) | set(other_sequence)
 
-    intersection = len(set_a & set_b)
-    union_size = len(union)
-
-    return float(intersection) / float(union_size)
+    return len(similar_elements)/len(unique_elements)
 
 class TextGraph:
     """
