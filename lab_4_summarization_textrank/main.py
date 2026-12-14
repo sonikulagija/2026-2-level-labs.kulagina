@@ -411,7 +411,9 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     similar_elements = set(sequence) & set(other_sequence)
     unique_elements = set(sequence) | set(other_sequence)
 
-    return len(similar_elements)/len(unique_elements)
+    similarity = len(similar_elements)/len(unique_elements)
+
+    return float(similarity)
 
 class TextGraph:
     """
