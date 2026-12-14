@@ -54,8 +54,8 @@ class Sentence:
 
         self._text = text
         self._position = position
-        self._preprocessed: PreprocessedSentence = ()
-        self._encoded: EncodedSentence = ()
+        self._preprocessed = ()
+        self._encoded = ()
 
     def __eq__(self, other: object) -> bool:
         """
@@ -339,8 +339,8 @@ class SentenceEncoder:
         """
         Initializes the sentence encoder.
         """
-        self._word2id: dict[str, int] = {}
-        self._id2word: dict[int, str] = {}
+        self._word2id = {}
+        self._id2word = {}
         self.last = 999
 
     def __str__(self) -> str:
@@ -414,8 +414,8 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     if not unique_elements:
         return 0.0
 
-    intersection_count: int = len(similar_elements)
-    union_count: int = len(unique_elements)
+    intersection_count = len(similar_elements)
+    union_count = len(unique_elements)
 
     return float(intersection_count / union_count)
 
