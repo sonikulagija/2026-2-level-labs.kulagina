@@ -417,7 +417,7 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     intersection_count: int = len(similar_elements)
     union_count: int = len(unique_elements)
 
-    return intersection_count / union_count
+    return float(intersection_count / union_count)
 
 class TextGraph:
     """
@@ -586,7 +586,7 @@ class TextGraph:
         ind1 = self._vertices.index(vertex1)
         ind2 = self._vertices.index(vertex2)
 
-        return self._matrix[ind1][ind2]
+        return float(self._matrix[ind1][ind2])
 
     def get_top_n_sentences(self, n: int) -> tuple[Sentence, ...]:
         """
