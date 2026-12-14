@@ -408,12 +408,16 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     if not sequence or not other_sequence:
         return 0.0
 
-    similar_elements = set(sequence) & set(other_sequence)
-    unique_elements = set(sequence) | set(other_sequence)
+    similar_elements: set = set(sequence) & set(other_sequence)
+    unique_elements: set = set(sequence) | set(other_sequence)
 
-    similarity = float(len(similar_elements))/float(len(unique_elements))
+    if not unique_elements:
+        return 0.0
 
-    return float(similarity)
+    intersection_count: int = len(similar_elements)
+    union_count: int = len(unique_elements)
+
+    return intersection_count / union_count
 
 class TextGraph:
     """
@@ -671,7 +675,6 @@ class NaiveSummarizer:
         ordered = sorted(top, key=lambda s: s.get_position())
 
         return '\n'.join(s.get_text() for s in ordered)
-
 
 class TextRankSummarizer(NaiveSummarizer):
     """
