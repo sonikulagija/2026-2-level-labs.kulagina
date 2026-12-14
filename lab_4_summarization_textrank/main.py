@@ -54,8 +54,8 @@ class Sentence:
 
         self._text = text
         self._position = position
-        self._preprocessed = ()
-        self._encoded = ()
+        self.set_preprocessed(())
+        self.set_encoded(())
 
     def __eq__(self, other: object) -> bool:
         """
