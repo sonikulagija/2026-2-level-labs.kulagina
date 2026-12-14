@@ -54,8 +54,8 @@ class Sentence:
 
         self._text = text
         self._position = position
-        self._preprocessed = ()
-        self._encoded = ()
+        self._preprocessed: PreprocessedSentence = ()
+        self._encoded: EncodedSentence = ()
 
     def __eq__(self, other: object) -> bool:
         """
@@ -69,7 +69,7 @@ class Sentence:
               otherwise False.
         """
         if not isinstance(other, Sentence):
-            return NotImplemented
+            raise IncorrectArgumentError("Incorrect input value")
 
         return self._text == other._text and self._position == other._position
 
@@ -414,7 +414,7 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     if not union:
         return 0.0
 
-    return len(set_a & set_b) / len(union)
+    return float(len(set_a & set_b) / len(union))
 
 class TextGraph:
     """
@@ -753,14 +753,13 @@ class TextRankSummarizer(NaiveSummarizer):
             incidental_vertices (Sequence[Sentence]): Vertices related to the sentence.
             current_scores (dict[Sentence, float]): Current scores of all vertices.
         """
-        if (
-            not isinstance(vertex, Sentence)
-            or not isinstance(current_scores, dict)
-            or not current_scores
-            or not isinstance(incidental_vertices, Sequence)
-            or isinstance(incidental_vertices, str)
-            or not all(isinstance(v, Sentence) for v in incidental_vertices)
-        ):
+        if not isinstance(vertex, Sentence):
+            raise IncorrectArgumentError("Incorrect input value")
+        if not isinstance(current_scores, dict) or not current_scores:
+            raise IncorrectArgumentError("Incorrect input value")
+        if not isinstance(incidental_vertices, Sequence) or isinstance(incidental_vertices, str):
+            raise IncorrectArgumentError("Incorrect input value")
+        if not all(isinstance(v, Sentence) for v in incidental_vertices):
             raise IncorrectArgumentError("Incorrect input value")
 
         total = 0.0
